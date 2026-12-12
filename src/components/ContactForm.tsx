@@ -1,78 +1,93 @@
 "use client";
 
 import { useState } from "react";
+import { LINKS } from "@/data/site";
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function ContactForm() {
-  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+  const [tried, setTried] = useState(false);
+  const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [sentTo, setSentTo] = useState("");
 
-  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  const nameErr = tried && !name.trim();
+  const emailErr = tried && !EMAIL_RE.test(email.trim());
+  const msgErr = tried && !message.trim();
+
+  async function submit(e: React.FormEvent) {
     e.preventDefault();
-    setStatus("sending");
-
-    const formData = new FormData(e.currentTarget);
-    const payload = {
-      name: formData.get("name"),
-      email: formData.get("email"),
-      message: formData.get("message"),
-    };
-
+    setTried(true);
+    if (!name.trim() || !EMAIL_RE.test(email.trim()) || !message.trim()) {
+      const first = !name.trim() ? "cf-name" : !EMAIL_RE.test(email.trim()) ? "cf-email" : "cf-msg";
+      document.getElementById(first)?.focus();
+      return;
+    }
+    setState("sending");
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({ name: name.trim(), email: email.trim(), message: message.trim() }),
       });
-
-      if (!res.ok) throw new Error("Failed");
-      setStatus("sent");
+      if (!res.ok) throw new Error(String(res.status));
+      setSentTo(email.trim());
+      setState("sent");
     } catch {
-      setStatus("error");
+      setState("error");
     }
   }
 
-  if (status === "sent") {
-    return <p style={{ color: "var(--color-teal)" }}>Message sent — I&apos;ll get back to you soon.</p>;
+  if (state === "sent") {
+    return (
+      <div role="status" style={{ minHeight: 360, border: "1.5px solid #3a3a3e", borderRadius: 20, padding: 32, display: "flex", flexDirection: "column", justifyContent: "center", gap: 12 }}>
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#7bd88f" strokeWidth="2" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M7.5 12.5l3 3 6-6.5" /></svg>
+        <p style={{ margin: 0, font: "800 26px var(--display)" }}>Message sent.</p>
+        <p style={{ margin: 0, font: "400 16px/1.55 var(--body)", color: "#c9c9c4" }}>
+          Thanks, {name.trim().split(" ")[0]}. I&apos;ll reply to {sentTo} soon.
+        </p>
+        <button
+          type="button"
+          className="btn btn-ghost-light btn-sm"
+          style={{ alignSelf: "flex-start", marginTop: 8 }}
+          onClick={() => { setName(""); setEmail(""); setMessage(""); setTried(false); setState("idle"); }}
+        >
+          Send another
+        </button>
+      </div>
+    );
   }
 
   return (
-    <form onSubmit={handleSubmit} style={{ maxWidth: "500px" }}>
-      <div style={{ marginBottom: "1.25rem" }}>
-        <label className="contact-label" htmlFor="name">Name</label>
-        <input id="name" name="name" placeholder="Your name" required className="contact-input" />
+    <form onSubmit={submit} noValidate style={{ display: "flex", flexDirection: "column", gap: 18 }}>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 18 }}>
+        <div style={{ flex: "1 1 180px", display: "flex", flexDirection: "column", gap: 8 }}>
+          <label htmlFor="cf-name" className="flabel">Name</label>
+          <input id="cf-name" className={`field${nameErr ? " err" : ""}`} type="text" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Ada Obi" aria-invalid={nameErr} aria-describedby={nameErr ? "cf-name-e" : undefined} />
+          {nameErr && <span id="cf-name-e" className="ferr">Add your name.</span>}
+        </div>
+        <div style={{ flex: "1 1 220px", display: "flex", flexDirection: "column", gap: 8 }}>
+          <label htmlFor="cf-email" className="flabel">Email</label>
+          <input id="cf-email" className={`field${emailErr ? " err" : ""}`} type="email" autoComplete="email" inputMode="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@company.com" aria-invalid={emailErr} aria-describedby={emailErr ? "cf-email-e" : undefined} />
+          {emailErr && <span id="cf-email-e" className="ferr">Enter a valid email, like name@company.com.</span>}
+        </div>
       </div>
-
-      <div style={{ marginBottom: "1.25rem" }}>
-        <label className="contact-label" htmlFor="email">Email</label>
-        <input id="email" name="email" type="email" placeholder="you@example.com" required className="contact-input" />
+      <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+        <label htmlFor="cf-msg" className="flabel">Message</label>
+        <textarea id="cf-msg" className={`field${msgErr ? " err" : ""}`} rows={5} value={message} onChange={(e) => setMessage(e.target.value)} placeholder="Role, team and timeline, or just say hi." style={{ resize: "vertical" }} aria-invalid={msgErr} aria-describedby={msgErr ? "cf-msg-e" : undefined} />
+        {msgErr && <span id="cf-msg-e" className="ferr">Write a short message.</span>}
       </div>
-
-      <div style={{ marginBottom: "1.5rem" }}>
-        <label className="contact-label" htmlFor="message">Message</label>
-        <textarea id="message" name="message" placeholder="What's on your mind?" required rows={5} className="contact-input" />
-      </div>
-
-      <div className={`border-beam ${status === "sending" ? "sending" : ""}`}>
-        <button
-          type="submit"
-          disabled={status === "sending"}
-          className="border-beam-inner"
-          style={{
-            padding: "0.9rem 1.75rem",
-            border: "none",
-            color: "var(--color-bone)",
-            fontWeight: 600,
-            cursor: status === "sending" ? "default" : "pointer",
-          }}
-        >
-          {status === "sending" ? "Sending..." : "Send message"}
-        </button>
-      </div>
-
-      {status === "error" && (
-        <p style={{ color: "var(--color-coral)", marginTop: "1rem" }}>
-          Something went wrong — try again in a moment.
+      {state === "error" && (
+        <p role="alert" className="ferr" style={{ margin: 0, fontSize: 15 }}>
+          That didn&apos;t send. Your message is still here; try again, or email me at <a href={`mailto:${LINKS.email}`}>{LINKS.email}</a>.
         </p>
       )}
+      <button type="submit" className="btn btn-light" style={{ alignSelf: "flex-start" }} disabled={state === "sending"}>
+        {state === "sending" ? "Sending…" : "Send message"}
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+      </button>
     </form>
   );
 }

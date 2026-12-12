@@ -1,17 +1,15 @@
+import { LINKS } from "@/data/site";
+
 export default function Footer() {
   return (
-    <footer
-      style={{
-        padding: "2rem",
-        borderTop: "1px solid var(--glass-border)",
-        textAlign: "center",
-        fontFamily: "var(--font-mono), monospace",
-        fontSize: "0.85rem",
-        color: "var(--color-bone)",
-        opacity: 0.6,
-      }}
-    >
-      © {new Date().getFullYear()} Martins. Built with Next.js.
+    <footer className="wrap site-footer">
+      <img src="/img/mars-logo-dark.webp" alt="MARS" style={{ height: 30, width: "auto" }} />
+      <nav aria-label="Social">
+        <a href={LINKS.github}>GitHub</a>
+        <a href={LINKS.linkedin}>LinkedIn</a>
+        <a href={LINKS.instagram}>Instagram</a>
+      </nav>
+      <span>© 2026 Martins Oyedele · Built in Lagos</span>
     </footer>
   );
 }
