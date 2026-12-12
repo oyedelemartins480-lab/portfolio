@@ -34,6 +34,24 @@ export default function Home() {
           <img className="hero-deco deco-photo" src="/img/lekki.webp" alt="Lekki-Ikoyi Link Bridge, Lagos" style={{ right: "14%", top: 40, width: 150, height: 150 }} />
           <div className="hero-deco sq" style={{ right: "calc(14% - 18px)", top: 176 }} />
 
+          {/* phone-only cover layout */}
+          <div className="m-only m-hero-top" aria-hidden="true">
+            <span>/ PORTFOLIO /</span>
+            <span>LAGOS · NG</span>
+          </div>
+          <img className="m-only m-sticker s1" src="/img/unilag.webp" alt="" aria-hidden="true" />
+          <img className="m-only m-sticker s2" src="/img/lekki.webp" alt="" aria-hidden="true" />
+          <div className="m-only m-hero-note" aria-hidden="true">
+            <span className="hand">that&apos;s me!</span>
+            <svg width="46" height="34" viewBox="0 0 64 48" fill="none" stroke="#0e0e0f" strokeWidth="2.4" strokeLinecap="round">
+              <path d="M6 4C8 26 26 40 56 40" /><path d="M46 31l11 9-11 7" />
+            </svg>
+          </div>
+          <div className="m-only m-hero-chips">
+            <span className="m-chip m-chip-live"><i />Open to internships</span>
+            <span className="m-chip">Backend · Python</span>
+          </div>
+
           <img className="hero-logo" src="/img/mars-logo-dark.webp" alt="" />
           <img className="hero-photo" src="/img/martins-cutout.webp" alt="Martins Oyedele" width={1108} height={1004} fetchPriority="high" />
           <div className="body-mask" aria-hidden="true">
