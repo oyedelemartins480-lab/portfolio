@@ -5,9 +5,9 @@ import { useEffect, useRef, useState } from "react";
 /*
  * Intro: the MARS logo draws itself stroke by stroke (M, then A, R, S),
  * the real silver logo settles over the lines, then the screen lifts away.
- * About 5 seconds, once per browser session. Click or press any key to skip.
- * A tiny script in the layout adds `intro-seen` to <html> before paint when the
- * intro has already played (or motion is reduced), so it never flashes.
+ * About 5 seconds, on every full page load. Click or press any key to skip.
+ * A tiny script in the layout adds `intro-seen` to <html> before paint when
+ * motion is reduced, so it never flashes for those visitors.
  */
 
 const W = 1400;
@@ -39,9 +39,6 @@ export default function Loader() {
       const t = setTimeout(() => setState("gone"), 0);
       return () => clearTimeout(t);
     }
-    try {
-      sessionStorage.setItem("mars-intro", "1");
-    } catch {}
     root.classList.add("intro-lock");
 
     const start = performance.now();

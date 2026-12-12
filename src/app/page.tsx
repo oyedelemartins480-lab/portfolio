@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Loader from "@/components/Loader";
 import Curtain from "@/components/Curtain";
 import ProjectRing from "@/components/ProjectRing";
 import ContactForm from "@/components/ContactForm";
@@ -12,7 +11,6 @@ const ring = projects.map(({ slug, name, tag, status, summary, stack, code, live
 export default function Home() {
   return (
     <>
-      <Loader />
 
       {/* HERO */}
       <section className="hero" aria-labelledby="hero-title">
