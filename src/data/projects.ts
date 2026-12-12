@@ -86,6 +86,7 @@ export const projects: Project[] = [
       "Paste a coding error and see fixes real developers proved, pulled from Stack Overflow and GitHub, instead of an AI guess.",
     lead: "Paste an error, see the fixes real developers proved, open the source.",
     stack: ["Next.js 16", "React 19", "TypeScript", "Redis"],
+    shot: "/shots/provenfix.webp",
     problemTitle: "AI answers to errors are often confident and wrong.",
     problem:
       "When code breaks, a chatbot will happily invent a fix. ProvenFix goes to where developers actually solved the problem, ranks the answers that worked, and links every fix to its original source.",
