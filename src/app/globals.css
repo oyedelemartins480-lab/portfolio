@@ -76,10 +76,11 @@ a.card:hover, .card.lift:hover { transform: translateY(-4px); box-shadow: 0 2px 
 .menu-btn { display: none; width: 48px; height: 48px; border-radius: 9999px; border: 1px solid #c9c9c4; background: rgba(255,255,255,0.6); align-items: center; justify-content: center; cursor: pointer; color: var(--ink); }
 .site-header .bar { transition: padding-top .25s var(--ease), padding-bottom .25s var(--ease); }
 .brand img { transition: width .25s var(--ease), height .25s var(--ease); }
-/* once scrolled: a slimmer bar with clear room above the avatar, so nothing is clipped */
-.site-header.is-scrolled { background: rgba(244,244,242,0.82); box-shadow: 0 8px 24px -18px rgba(0,0,0,.35); }
-.site-header.is-scrolled .bar { padding-top: 10px; padding-bottom: 10px; }
+/* once scrolled: the bar floats as a rounded pill with space on every side, so the avatar and menu button are never clipped */
+.site-header.is-scrolled:not(.is-open) { background: transparent; border-bottom-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; padding: max(10px, env(safe-area-inset-top)) 10px 0; }
+.site-header.is-scrolled:not(.is-open) .bar { padding: 6px 6px 6px 8px; border-radius: 9999px; background: rgba(244,244,242,0.86); -webkit-backdrop-filter: blur(16px) saturate(1.3); backdrop-filter: blur(16px) saturate(1.3); border: 1px solid rgba(14,14,15,0.08); box-shadow: 0 10px 30px -14px rgba(0,0,0,.35); }
 .site-header.is-scrolled .brand img { width: 36px; height: 36px; }
+@media (min-width: 861px) { .site-header.is-scrolled:not(.is-open) .bar { max-width: 1180px; padding: 6px 8px 6px 10px; } }
 .site-header.is-open { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
 .site-header.is-open .bar { position: relative; z-index: 1; background: var(--bg); max-width: none; }
 /* phone menu: compact rows, numbered, arrow on the right */

@@ -173,7 +173,7 @@ export default function Home() {
         <div className="contact-card">
           <div className="blob" style={{ width: 360, height: 360, left: -120, bottom: -160, background: "#2e2e33" }} />
           <div style={{ position: "relative", flex: "1 1 360px", minWidth: 0, display: "flex", flexDirection: "column", gap: 20 }}>
-            <img src="/img/mars-logo.webp" alt="MARS" style={{ width: 150, height: "auto" }} />
+            <img src="/img/mars-logo.webp" alt="MARS" loading="lazy" decoding="async" style={{ width: 150, height: "auto" }} />
             <p className="label light" style={{ margin: 0 }}>04 / Let&apos;s work</p>
             <h2 className="h-lg reveal">Hiring an intern for 2027?</h2>
             <p style={{ margin: 0, fontSize: 18, lineHeight: 1.55, color: "#c9c9c4", maxWidth: 460 }}>
