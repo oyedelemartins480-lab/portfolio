@@ -171,12 +171,21 @@ a.hero-label { color: var(--ink); }
 .slice { position: absolute; top: 0; left: 50%; height: 280px; transform-style: preserve-3d; }
 .face { position: absolute; inset: 0; overflow: hidden; background: var(--bg); backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: opacity 0.6s; }
 .back { position: absolute; inset: 0; transform: rotateY(180deg); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.ring-card .btn { white-space: nowrap; }
 .ring-card { position: absolute; top: 0; height: 280px; padding: 22px 26px; color: var(--ink); display: flex; flex-direction: column; gap: 10px; }
 .arrow-btn { width: 52px; height: 52px; border-radius: 9999px; border: 1.5px solid var(--bg); background: transparent; color: var(--bg); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background-color 180ms, color 180ms, transform 180ms; }
 .arrow-btn:hover { background: var(--bg); color: var(--ink); }
 .arrow-btn:active { transform: scale(0.94); }
-@media (max-width: 760px) { .ring-fit { transform: scale(0.8); margin: -64px 0; } }
-@media (min-width: 761px) and (max-width: 1100px) { .ring-fit { transform: scale(0.82); margin: -50px 0; } }
+.ring-stage { touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.ring-stage:active { cursor: grabbing; }
+.ring-ctl { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 4px; }
+.ring-ctl .ring-now { font: 500 14px var(--mono); color: #a8a8a4; font-variant-numeric: tabular-nums; min-width: 15ch; text-align: center; }
+.ring-dots { display: flex; justify-content: center; gap: 6px; margin-top: 14px; }
+.ring-dots button { width: 24px; height: 24px; padding: 0; border: 0; background: transparent; cursor: pointer; display: grid; place-items: center; }
+.ring-dots button i { width: 6px; height: 6px; border-radius: 9999px; background: #5a5a5e; transition: width .3s var(--ease), background-color .3s; }
+.ring-dots button[aria-current="true"] i { width: 18px; background: var(--bg); }
+@media (max-width: 760px) { .ring-stage { height: 460px; perspective: 1100px; margin-top: 8px; } .ring-ctl .ring-now { font-size: 13px; min-width: 13ch; } .work.section { padding-bottom: 96px; } }
+@media (min-width: 761px) and (max-width: 1100px) { .ring-fit { transform: scale(0.86); margin: -40px 0; } }
 
 /* posts list */
 .post-row { display: flex; flex-wrap: wrap; gap: 10px 32px; align-items: center; padding: 24px clamp(18px, 3vw, 32px); border-radius: 24px; text-decoration: none; }
@@ -271,13 +280,18 @@ html.intro-lock, html.intro-lock body { overflow: hidden; }
 
 /* curtain transition */
 .curtain { position: relative; z-index: 40; height: 200vh; margin: -100vh 0; pointer-events: none; view-timeline-name: --cur; }
-.curtain-panel { position: sticky; top: 0; height: 100vh; overflow: hidden; }
-.col { position: absolute; bottom: 0; height: 100%; background: #fff; box-shadow: -1px 0 0 var(--line-2); transform: translateY(140%); animation: cov1 linear both; animation-timeline: --cur; animation-range: cover 0% cover 100%; }
-.col.b { animation-name: cov2; } .col.c { animation-name: cov3; }
-.cap { position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); aspect-ratio: 1; background: #fff; }
-@keyframes cov1 { 0%, 30% { transform: translateY(140%); } 45%, 55% { transform: translateY(0); } 70%, 100% { transform: translateY(-140%); } }
-@keyframes cov2 { 0%, 33% { transform: translateY(140%); } 47%, 53% { transform: translateY(0); } 67%, 100% { transform: translateY(-140%); } }
-@keyframes cov3 { 0%, 36% { transform: translateY(140%); } 48%, 52% { transform: translateY(0); } 64%, 100% { transform: translateY(-140%); } }
+.curtain-panel { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: grid; grid-template-columns: repeat(12, 1fr); grid-template-rows: repeat(7, 1fr); }
+.tile { background: #fff; box-shadow: inset 0 0 0 .5px rgba(14,14,15,.09); opacity: 0; will-change: transform, opacity; animation: tsq linear both; animation-timeline: --cur; }
+.tile.c { animation-name: tci; } .tile.t { animation-name: ttr; }
+.tile.ink { background: var(--ink); box-shadow: none; }
+/* circles round off into squares, then fly out round again */
+@keyframes tci { 0% { opacity: 0; border-radius: 50%; transform: translate(var(--sx), var(--sy)) rotate(var(--sr)) scale(.3); } 14% { opacity: 1; } 38%, 62% { opacity: 1; border-radius: 0; transform: none; } 74% { opacity: .9; } 90%, 100% { opacity: 0; border-radius: 50%; transform: translate(var(--ex), var(--ey)) rotate(var(--er)) scale(.3); } }
+/* triangles open into squares, then break into shards */
+@keyframes ttr { 0% { opacity: 0; clip-path: polygon(50% 0, 100% 100%, 50% 100%, 0 100%); transform: translate(var(--sx), var(--sy)) rotate(var(--sr)) scale(.35); } 14% { opacity: 1; } 38%, 62% { opacity: 1; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); transform: none; } 74% { opacity: .9; } 90%, 100% { opacity: 0; clip-path: polygon(0 0, 100% 0, 0 100%, 0 100%); transform: translate(var(--ex), var(--ey)) rotate(var(--er)) scale(.4); } }
+/* squares come in as small diamonds and leave as shards */
+@keyframes tsq { 0% { opacity: 0; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); transform: translate(var(--sx), var(--sy)) rotate(calc(var(--sr) + 45deg)) scale(.28); } 14% { opacity: 1; } 38%, 62% { opacity: 1; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); transform: none; } 74% { opacity: .9; } 90%, 100% { opacity: 0; clip-path: polygon(100% 0, 100% 100%, 0 100%, 100% 0); transform: translate(var(--ex), var(--ey)) rotate(var(--er)) scale(.4); } }
+@media (min-width: 761px) and (max-width: 1100px) { .curtain-panel { grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(9, 1fr); } .tile:nth-child(n+73) { display: none; } }
+@media (max-width: 760px) { .curtain-panel { grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(12, 1fr); } .tile:nth-child(n+73) { display: none; } }
 
 /* scroll reveals */
 .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 5% entry 70%; }

@@ -1,25 +1,47 @@
-/** White geometric columns that sweep up over the screen between sections (CSS scroll-driven). */
-const CAPS: (React.CSSProperties | null)[] = [
-  { borderRadius: "9999px 9999px 0 0" },
-  { clipPath: "polygon(50% 0, 100% 100%, 0 100%)" },
-  { transform: "translateY(50%) rotate(45deg) scale(.72)" },
-  null,
-  { borderRadius: "9999px 9999px 0 0" },
-  { clipPath: "polygon(0 0, 100% 100%, 0 100%)" },
-];
-const CLS = ["", "b", "c", "b", "", "c"];
+/**
+ * Scene change between sections, driven by scroll (CSS only, no JS).
+ * Small circles, triangles and squares drift in from below, lock together into a
+ * full mosaic that covers the screen as the next section lands, then shatter into
+ * shards that fly up and fade. 84 tiles: 12x7 on desktop, 8x9 on tablet, 6x12 on phones.
+ */
 
-export default function Curtain() {
+const TILES = 84;
+
+// Small seeded random, so server and client render the same tiles.
+function rng(seed: number) {
+  let s = seed >>> 0;
+  return () => {
+    s = (s * 1664525 + 1013904223) >>> 0;
+    return s / 4294967296;
+  };
+}
+
+export default function Curtain({ seed = 7 }: { seed?: number }) {
+  const r = rng(seed);
+  const tiles = Array.from({ length: TILES }, (_, i) => {
+    const shape = ["c", "t", "s"][Math.floor(r() * 3)];
+    const ink = r() < 0.04;
+    const j = (r() - 0.5) * 6; // stagger, in % of the scroll range
+    return {
+      key: i,
+      cls: `tile ${shape}${ink ? " ink" : ""}`,
+      style: {
+        "--sx": `${Math.round((r() - 0.5) * 60)}vw`,
+        "--sy": `${Math.round(40 + r() * 70)}vh`,
+        "--sr": `${Math.round((r() - 0.5) * 300)}deg`,
+        "--ex": `${Math.round((r() - 0.5) * 70)}vw`,
+        "--ey": `${Math.round(-50 - r() * 80)}vh`,
+        "--er": `${Math.round((r() - 0.5) * 420)}deg`,
+        animationRange: `cover ${(30 + j).toFixed(1)}% cover ${(70 + j).toFixed(1)}%`,
+      } as React.CSSProperties,
+    };
+  });
+
   return (
     <div className="curtain" aria-hidden="true">
       <div className="curtain-panel">
-        {CAPS.map((cap, i) => (
-          <div key={i} className={`col ${CLS[i]}`} style={{ left: `calc(${i} * 100% / 6 - 1px)`, width: "calc(100% / 6 + 2px)" }}>
-            {cap && <div className="cap" style={cap} />}
-            {(i === 1 || i === 4) && (
-              <div style={{ position: "absolute", top: "28%", left: "50%", width: 18, height: 18, marginLeft: -9, background: "var(--ink)" }} />
-            )}
-          </div>
+        {tiles.map((t) => (
+          <span key={t.key} className={t.cls} style={t.style} />
         ))}
       </div>
     </div>
