@@ -21,6 +21,14 @@ function isActive(pathname: string, href: string) {
 export default function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -30,7 +38,7 @@ export default function Header() {
   }, [open]);
 
   return (
-    <header className="site-header">
+    <header className={`site-header${scrolled ? " is-scrolled" : ""}${open ? " is-open" : ""}`}>
       <div className="wrap bar">
         <Link href="/" className="brand" onClick={() => setOpen(false)}>
           <img src="/img/avatar.webp" alt="" width={40} height={40} />
@@ -62,17 +70,24 @@ export default function Header() {
       </div>
       {open && (
         <nav id="mobile-nav" className="mobile-nav" aria-label="Mobile">
-          {NAV.map((n) => (
-            <Link key={n.href} href={n.href} onClick={() => setOpen(false)} aria-current={isActive(pathname, n.href) ? "page" : undefined}>
-              {n.label}
-            </Link>
-          ))}
-          <span className="badge" style={{ marginTop: 20, alignSelf: "flex-start" }}>
-            <span className="dot" />
-            Open to internships
-          </span>
+          <ul>
+            {NAV.map((n, i) => (
+              <li key={n.href} style={{ animationDelay: `${40 + i * 35}ms` }}>
+                <Link href={n.href} onClick={() => setOpen(false)} aria-current={isActive(pathname, n.href) ? "page" : undefined}>
+                  <span className="mn-i">0{i + 1}</span>
+                  <span className="mn-l">{n.label}</span>
+                  <svg className="mn-a" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" /></svg>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <div className="mn-foot">
+            <span className="badge"><span className="dot" />Open to internships</span>
+            <a href="/martins-oyedele-cv.pdf" className="btn btn-p btn-sm" onClick={() => setOpen(false)}>Download CV</a>
+          </div>
         </nav>
       )}
+      {open && <div className="mn-scrim" aria-hidden="true" onClick={() => setOpen(false)} />}
     </header>
   );
 }
