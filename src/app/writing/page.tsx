@@ -5,6 +5,7 @@ import { posts } from "@/data/posts";
 export const metadata: Metadata = {
   title: "Writing",
   description: "Notes on what Martins Oyedele is building, breaking and learning: backend, security and shipping as a student in Lagos.",
+  alternates: { canonical: "/writing" },
 };
 
 export default function WritingPage() {

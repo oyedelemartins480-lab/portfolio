@@ -6,6 +6,7 @@ import Shot from "@/components/Shot";
 export const metadata: Metadata = {
   title: "Work",
   description: "Every project Martins Oyedele has shipped, each with downloadable algorithm, implementation and navigation notes.",
+  alternates: { canonical: "/work" },
 };
 
 export default function WorkPage() {

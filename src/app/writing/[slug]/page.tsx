@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const p = getPost(slug);
   if (!p) return {};
-  return { title: p.title, description: p.summary, openGraph: { type: "article", title: p.title, description: p.summary } };
+  return { title: p.title, description: p.summary, authors: [{ name: "Martins Oyedele" }], alternates: { canonical: `/writing/${p.slug}` }, openGraph: { type: "article", url: `/writing/${p.slug}`, title: p.title, description: p.summary, authors: ["Martins Oyedele"], images: ["/og.png"] } };
 }
 
 export default async function PostPage({ params }: { params: Promise<{ slug: string }> }) {

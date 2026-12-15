@@ -17,7 +17,7 @@ export default function Home() {
         <div className="blob b2" style={{ width: 420, height: 420, right: -140, bottom: -120, background: "#d4d4d0" }} />
         <div className="hero-stage">
           <h1 id="hero-title" style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)", margin: 0 }}>
-            Martins Oyedele, MARS: backend engineer
+            Martins Oyedele (MARS), backend engineer in Lagos
           </h1>
 
           <span className="hero-deco deco hero-label" style={{ left: "14%", top: 28 }}>/ PORTFOLIO /</span>

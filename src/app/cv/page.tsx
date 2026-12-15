@@ -6,6 +6,7 @@ import CopyLink from "@/components/CopyLink";
 export const metadata: Metadata = {
   title: "CV",
   description: "CV of Martins Oyedele, backend engineer and Computer Science student at the University of Lagos.",
+  alternates: { canonical: "/cv" },
 };
 
 function Entry({ e }: { e: CvEntry }) {
