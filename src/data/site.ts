@@ -1,4 +1,4 @@
-export const SITE_URL = "https://wmars.live";
+export const SITE_URL = "https://www.wmars.live";
 
 export const LINKS = {
   email: "oyedelemartins65@gmail.com",
