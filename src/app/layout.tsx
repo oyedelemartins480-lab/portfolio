@@ -39,7 +39,6 @@ export const metadata: Metadata = {
     images: ["/og.png"],
   },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
-  icons: { icon: "/img/avatar.webp", apple: "/img/avatar.webp" },
 };
 
 // Structured data: tells Google that this site, GitHub, LinkedIn, Instagram and X are one person.
