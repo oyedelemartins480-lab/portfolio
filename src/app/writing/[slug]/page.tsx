@@ -49,8 +49,9 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
           })}
         </div>
         {project && (
-          <p style={{ marginTop: 32 }}>
-            <Link href={`/work/${project.slug}`} className="btn btn-p">See {project.name} and its notes →</Link>
+          <p style={{ marginTop: 32, display: "flex", flexWrap: "wrap", gap: 12 }}>
+            {project.live && <a href={project.live} target="_blank" rel="noreferrer" className="btn btn-p">Try {project.name} ↗</a>}
+            <Link href={`/work/${project.slug}`} className={project.live ? "btn btn-s" : "btn btn-p"}>See {project.name} and its notes →</Link>
           </p>
         )}
       </article>

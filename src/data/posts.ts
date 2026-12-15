@@ -44,7 +44,7 @@ export const posts: Post[] = [
       { t: "h", text: "How it’s built" },
       { t: "p", text: "The website is Next.js and the engine is a FastAPI service in Python, so the ML model and the rules live in one language. The engine has no web framework inside it, which means the same checks can later power a WhatsApp bot, a Telegram bot or an Android app. Partners can call it through a public API." },
       { t: "h", text: "What’s next" },
-      { t: "p", text: "Checkam is open source. Next up is deployment, then a voice mode for scam calls and read-aloud in Yoruba, Igbo and Hausa. The algorithm, implementation and navigation notes are on the project page if you want to see exactly how a link gets scored." },
+      { t: "p", text: "Checkam is live at checkam.wmars.live, and it is open source. Next up is a voice mode for scam calls and read-aloud in Yoruba, Igbo and Hausa. The algorithm, implementation and navigation notes are on the project page if you want to see exactly how a link gets scored." },
     ],
   },
   {

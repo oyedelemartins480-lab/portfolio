@@ -26,9 +26,9 @@ export const cv = {
     },
     {
       title: "Checkam",
-      href: "https://github.com/oyedelemartins480-lab/checkam",
+      href: "https://checkam.wmars.live",
       sub: "Scam link and message checker · Next.js, FastAPI, scikit-learn",
-      meta: "Dec 2026 · Open source",
+      meta: "Dec 2026 · Live",
       bullets: [
         "Combines scam lists, warning-sign rules, a gradient-boosted classifier and scam-language rules into one plain verdict for links and whole SMS or WhatsApp messages.",
         "English and Pidgin, read-aloud, installs to Android's share menu, and a public API for partner apps.",

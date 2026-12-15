@@ -154,12 +154,13 @@ export const projects: Project[] = [
     name: "Checkam",
     tag: "Security",
     year: "Dec 2026",
-    status: "Open source",
+    status: "Live",
     summary:
       "Paste a link or a whole SMS or WhatsApp message and Checkam tells you if it's a scam, and why, in English or Pidgin.",
     lead: "Before you click, check am.",
     stack: ["Next.js 16", "FastAPI", "scikit-learn", "Postgres"],
     code: "https://github.com/oyedelemartins480-lab/checkam",
+    live: "https://checkam.wmars.live",
     shot: "/shots/checkam.webp",
     problemTitle: "Scam links are everywhere.",
     problem:
