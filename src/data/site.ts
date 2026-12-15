@@ -5,6 +5,6 @@ export const LINKS = {
   github: "https://github.com/oyedelemartins480-lab",
   linkedin: "https://linkedin.com/in/martinsoyedele",
   instagram: "https://instagram.com/martinsoyedele",
-  x: "https://x.com/martinsoyedele",
+  x: "https://x.com/martinsoyedele_",
   cv: "/martins-oyedele-cv.pdf",
 };

@@ -32,8 +32,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    site: "@martinsoyedele",
-    creator: "@martinsoyedele",
+    site: "@martinsoyedele_",
+    creator: "@martinsoyedele_",
     title: "Martins Oyedele (MARS) · Backend engineer in Lagos",
     description: "Backend engineer building fintech, security and civic tools in Lagos. Open to internships.",
     images: ["/og.png"],
