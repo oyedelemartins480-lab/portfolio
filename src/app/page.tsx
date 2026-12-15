@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Curtain from "@/components/Curtain";
 import ProjectRing from "@/components/ProjectRing";
 import ContactForm from "@/components/ContactForm";
 import { projects } from "@/data/projects";
@@ -87,7 +86,7 @@ export default function Home() {
       </section>
 
       {/* ABOUT */}
-      <section id="about" className="section">
+      <section id="about" className="section sheet-under">
         <div className="blob" style={{ width: 420, height: 420, right: -160, top: 40, background: "#e2e2de" }} />
         <div className="wrap" style={{ position: "relative" }}>
           <p className="label">01 / About</p>
@@ -129,10 +128,9 @@ export default function Home() {
         </div>
       </section>
 
-      <Curtain />
 
       {/* WORK */}
-      <section id="work" className="work section">
+      <section id="work" className="work section sheet sheet-under">
         <ProjectRing projects={ring} />
         <div style={{ textAlign: "center", marginTop: 4 }}>
           <Link href="/work" style={{ font: "600 15px var(--body)", padding: "12px 0", display: "inline-block" }}>
@@ -141,10 +139,9 @@ export default function Home() {
         </div>
       </section>
 
-      <Curtain />
 
       {/* WRITING */}
-      <section id="writing" className="section">
+      <section id="writing" className="section sheet">
         <div className="wrap">
           <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-end", gap: 16, marginBottom: 28 }}>
             <div>
