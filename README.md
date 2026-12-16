@@ -12,3 +12,7 @@ Personal site of Martins Oyedele, backend engineer and Computer Science student 
 npm install
 npm run dev
 ```
+
+## Licence
+
+The code is [MIT](LICENSE). My name, photos, logo, CV, writing and notes are not included, so please swap in your own.
