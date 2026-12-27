@@ -31,18 +31,11 @@ function Entry({ e }: { e: CvEntry }) {
 export default function CvPage() {
   const c = cv.contact;
   return (
-    <section className="wrap" style={{ position: "relative", maxWidth: 960, paddingTop: 40, paddingBottom: 72 }}>
-      <div className="blob no-print" style={{ width: 360, height: 360, left: -200, top: 40, background: "#dcdcd8" }} />
-      <div className="no-print" style={{ position: "relative", display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: 16, marginBottom: 24 }}>
-        <div>
-          <p className="label" style={{ marginBottom: 6 }}>/ CV /</p>
-          <h1 style={{ margin: 0, font: "900 clamp(32px, 4vw, 44px)/1 var(--display)", letterSpacing: "-0.02em" }}>Curriculum vitae</h1>
-        </div>
-        <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-          <a className="btn btn-p" href={LINKS.cv} download="Martins Oyedele CV.pdf">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>
-            Download PDF
-          </a>
+    <section className="wrap page" style={{ maxWidth: 1020 }}>
+      <div className="no-print" style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-end", gap: 24, marginBottom: 40 }}>
+        <h1 className="big">CV</h1>
+        <div className="row">
+          <a className="btn btn-dark" href={LINKS.cv} download="Martins Oyedele CV.pdf">Download PDF</a>
           <CopyLink />
         </div>
       </div>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { projects } from "@/data/projects";
-import Shot from "@/components/Shot";
+import { THEME } from "@/data/theme";
 
 export const metadata: Metadata = {
   title: "Work",
@@ -11,38 +11,30 @@ export const metadata: Metadata = {
 
 export default function WorkPage() {
   return (
-    <section className="section" style={{ paddingTop: 72 }}>
-      <div className="blob" style={{ width: 380, height: 380, right: -120, top: -60, background: "#dcdcd8" }} />
-      <div className="wrap" style={{ position: "relative" }}>
-        <p className="label">/ Work /</p>
-        <h1 className="h-xl">All projects.</h1>
-        <p className="lede" style={{ margin: "20px 0 48px" }}>
-          Newest first. Every project has its own page with algorithm, implementation and navigation notes you can read or download.
-        </p>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 440px), 1fr))", gap: 20 }}>
-          {projects.map((p, i) => (
-            <article key={p.slug} className="card lift" style={{ overflow: "hidden", display: "flex", flexDirection: "column" }}>
-              <Link href={`/work/${p.slug}`} aria-label={`${p.name} project page`} style={{ display: "block", padding: "10px 10px 0" }}>
-                <Shot project={p} radius={20} />
-              </Link>
-              <div style={{ padding: "24px 26px 28px", display: "flex", flexDirection: "column", gap: 12, flex: 1 }}>
-                <div className="label" style={{ margin: 0, display: "flex", justifyContent: "space-between", gap: 12 }}>
-                  <span>{String(i + 1).padStart(2, "0")} · {p.tag}</span>
-                  <span>{p.year}</span>
-                </div>
-                <h2 style={{ margin: 0, font: "900 clamp(28px, 3vw, 36px)/1 var(--display)", letterSpacing: "-0.02em" }}>{p.name}</h2>
-                <p style={{ margin: 0, fontSize: 16, lineHeight: 1.55, color: "#3e3e42" }}>{p.summary}</p>
-                <p style={{ margin: 0, font: "500 13px var(--mono)", color: "var(--muted)" }}>{p.stack.join(" · ")} · {p.status}</p>
-                <div style={{ display: "flex", gap: 16, alignItems: "center", marginTop: "auto", paddingTop: 8, flexWrap: "wrap" }}>
-                  <Link href={`/work/${p.slug}`} className="btn btn-p btn-sm">View project</Link>
-                  {p.live && <a href={p.live} target="_blank" rel="noreferrer" style={{ font: "600 15px var(--body)", padding: "12px 4px" }}>Live app ↗</a>}
-                  {p.code && <a href={p.code} target="_blank" rel="noreferrer" style={{ font: "600 15px var(--body)", padding: "12px 4px" }}>Code ↗</a>}
-                </div>
+    <>
+      <section className="wrap page" style={{ paddingBottom: 56 }}>
+        <h1 className="big">Work</h1>
+        <p className="page-lead">Seven products, newest first. Each one has its own page, with the notes on how it works, how it&apos;s built and how to use it.</p>
+      </section>
+      <div className="panels">
+        {projects.map((p, i) => (
+          <article key={p.slug} className="panel" style={{ "--pc": THEME[p.slug].bg, "--pi": THEME[p.slug].ink } as React.CSSProperties}>
+            <div className="panel-t">
+              <div>
+                <h2><Link href={`/work/${p.slug}`}>{p.name}</Link></h2>
+                <p>{p.summary}</p>
               </div>
-            </article>
-          ))}
-        </div>
+              <div className="panel-m">
+                {p.live && <a href={p.live} target="_blank" rel="noreferrer">Open {p.name}</a>}
+                {p.code && <a href={p.code} target="_blank" rel="noreferrer">Read the code</a>}
+              </div>
+            </div>
+            <div className="panel-i">
+              {p.shot && <img src={p.shot} alt={`${p.name} screen`} width={1600} height={1000} loading={i ? "lazy" : "eager"} />}
+            </div>
+          </article>
+        ))}
       </div>
-    </section>
+    </>
   );
 }

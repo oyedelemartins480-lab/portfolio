@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import Cursor from "@/components/Cursor";
 import Loader from "@/components/Loader";
 import { LINKS, SITE_URL } from "@/data/site";
+import "@fontsource-variable/nunito/wght.css";
+import "@fontsource-variable/inter-tight/wght.css";
 import "./globals.css";
 
 const DESCRIPTION =
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
     siteName: "MARS · Martins Oyedele",
     title: "Martins Oyedele (MARS) · Backend engineer in Lagos",
     description: "Backend engineer building fintech, security and civic tools in Lagos. Seven shipped projects, notes and writing. Open to internships.",
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Martins Oyedele, MARS" }],
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Martins Oyedele, MARS" }],
     locale: "en_NG",
     firstName: "Martins",
     lastName: "Oyedele",
@@ -36,7 +37,7 @@ export const metadata: Metadata = {
     creator: "@martinsoyedele_",
     title: "Martins Oyedele (MARS) · Backend engineer in Lagos",
     description: "Backend engineer building fintech, security and civic tools in Lagos. Open to internships.",
-    images: ["/og.png"],
+    images: ["/og.jpg"],
   },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
 };
@@ -81,7 +82,7 @@ const JSON_LD = {
   ],
 };
 
-export const viewport: Viewport = { themeColor: "#f4f4f2" };
+export const viewport: Viewport = { themeColor: "#0c0e10" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
@@ -94,13 +95,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           }}
         />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD).replace(/</g, "\\u003c") }} />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@600&display=swap"
-        />
       </head>
       <body>
         <Loader />
@@ -108,7 +102,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Header />
         <main id="main">{children}</main>
         <Footer />
-        <Cursor />
       </body>
     </html>
   );

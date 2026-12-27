@@ -10,27 +10,20 @@ export const metadata: Metadata = {
 
 export default function WritingPage() {
   return (
-    <section className="section" style={{ paddingTop: 72 }}>
-      <div className="blob" style={{ width: 380, height: 380, right: -160, top: -40, background: "#dcdcd8" }} />
-      <div className="wrap" style={{ position: "relative", maxWidth: 1080 }}>
-        <p className="label">/ Writing /</p>
-        <h1 className="h-xl">Building in public.</h1>
-        <p className="lede" style={{ margin: "20px 0 40px" }}>
-          Notes on what I&apos;m building, breaking and learning: backend, security and shipping as a student in Lagos.
-        </p>
-        <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-          {posts.map((p) => (
-            <Link key={p.slug} href={`/writing/${p.slug}`} className="card post-row">
-              <span style={{ font: "500 13px var(--mono)", color: "var(--subtle)", flex: "0 0 120px" }}>{p.tag.toUpperCase()}</span>
-              <span style={{ flex: "1 1 380px", display: "flex", flexDirection: "column", gap: 6 }}>
-                <span className="post-title">{p.title}</span>
-                <span style={{ fontSize: 16, lineHeight: 1.5, color: "var(--muted)" }}>{p.summary}</span>
-              </span>
-              <span style={{ font: "500 13px var(--mono)", color: "var(--subtle)" }}>{p.date} · {p.read}</span>
+    <section className="wrap page">
+      <h1 className="big">Writing</h1>
+      <p className="page-lead">What I&apos;m building, breaking and learning: backend, security and shipping as a student in Lagos.</p>
+      <ul className="posts">
+        {posts.map((p) => (
+          <li key={p.slug}>
+            <Link href={`/writing/${p.slug}`}>
+              <span className="post-t">{p.title}</span>
+              <span className="post-s">{p.summary}</span>
+              <span className="post-m">{p.read} read</span>
             </Link>
-          ))}
-        </div>
-      </div>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

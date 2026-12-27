@@ -7,7 +7,7 @@ export default function CopyLink() {
   return (
     <button
       type="button"
-      className="btn btn-s"
+      className="btn btn-outline"
       onClick={async () => {
         try {
           await navigator.clipboard.writeText(window.location.href);
