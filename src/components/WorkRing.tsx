@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { Ring } from "@/lib/ring";
-import { THEME } from "@/data/theme";
 
 type Item = { slug: string; name: string; lead: string; status: string; tag: string; shot: string; live?: string };
 
@@ -24,7 +23,6 @@ export default function WorkRing({ items }: { items: Item[] }) {
   const hover = useRef(false);
   const drag = useRef<{ x: number; y: number; id: number; on: boolean; lx: number; lt: number; v: number } | null>(null);
   const cur = items[i];
-  const theme = THEME[cur.slug];
 
   useEffect(() => {
     const el = host.current;
@@ -37,7 +35,7 @@ export default function WorkRing({ items }: { items: Item[] }) {
       .then((m) => {
         if (dead) return;
         el.appendChild(canvas);
-        ring.current = new m.Ring(canvas, items.map((p) => ({ shot: p.shot, bg: THEME[p.slug].bg })), setI, still);
+        ring.current = new m.Ring(canvas, items.map((p) => ({ shot: p.shot, bg: "#3a4149" })), setI, still);
         if (still) setPlaying(false);
       })
       .catch(() => { canvas.remove(); setFlat(true); setPlaying(false); });
@@ -92,9 +90,9 @@ export default function WorkRing({ items }: { items: Item[] }) {
   };
 
   return (
-    <div className="flood" style={{ "--pc": theme.bg, "--pi": theme.ink } as React.CSSProperties}>
+    <div className="flood">
       <div className="wrap work-top">
-        <h2 className="work-h">Seven products, designed, built and documented by me.</h2>
+        <h2 className="work-h">Selected work</h2>
         <div className="work-name" key={cur.slug}>
           <p className="work-title">{cur.name}</p>
           <div className="work-side">

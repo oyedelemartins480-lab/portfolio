@@ -96,7 +96,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD).replace(/</g, "\\u003c") }} />
       </head>
-      <body>
+      <body id="top">
         <Loader />
         <a href="#main" className="skip">Skip to content</a>
         <Header />

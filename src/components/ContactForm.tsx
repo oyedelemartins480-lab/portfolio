@@ -45,7 +45,7 @@ export default function ContactForm() {
       <div role="status" className="sent">
         <p>Message sent.</p>
         <p>Thanks, {name.trim().split(" ")[0]}. I&apos;ll reply to {sentTo} soon.</p>
-        <button type="button" className="btn btn-ghost" onClick={() => { setName(""); setEmail(""); setMessage(""); setTried(false); setState("idle"); }}>
+        <button type="button" className="btn btn-outline" onClick={() => { setName(""); setEmail(""); setMessage(""); setTried(false); setState("idle"); }}>
           Write another
         </button>
       </div>
@@ -74,7 +74,7 @@ export default function ContactForm() {
           That didn&apos;t send. Your message is still here; try again, or email me at <a href={`mailto:${LINKS.email}`}>{LINKS.email}</a>.
         </p>
       )}
-      <button type="submit" className="btn btn-light full" disabled={state === "sending"}>
+      <button type="submit" className="btn btn-dark full" disabled={state === "sending"}>
         {state === "sending" ? "Sending…" : "Send message"}
       </button>
     </form>

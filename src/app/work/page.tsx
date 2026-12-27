@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { projects } from "@/data/projects";
-import { THEME } from "@/data/theme";
 
 export const metadata: Metadata = {
   title: "Work",
@@ -18,7 +17,7 @@ export default function WorkPage() {
       </section>
       <div className="panels">
         {projects.map((p, i) => (
-          <article key={p.slug} className="panel" style={{ "--pc": THEME[p.slug].bg, "--pi": THEME[p.slug].ink } as React.CSSProperties}>
+          <article key={p.slug} className="panel">
             <div className="panel-t">
               <div>
                 <h2><Link href={`/work/${p.slug}`}>{p.name}</Link></h2>

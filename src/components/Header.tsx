@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { THEME } from "@/data/theme";
 import { LINKS } from "@/data/site";
 
 const NAV = [
@@ -19,8 +18,7 @@ export default function Header() {
   const path = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const project = path.startsWith("/work/") ? THEME[path.split("/")[2]] : undefined;
-  const top = path === "/" ? "#ffffff" : project?.ink ?? "var(--ink)";
+  const top = path === "/" ? "#ffffff" : "var(--ink)";
 
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 24);
@@ -33,8 +31,9 @@ export default function Header() {
     if (!open) return;
     const key = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", key);
-    document.documentElement.classList.add("menu-lock");
-    return () => { window.removeEventListener("keydown", key); document.documentElement.classList.remove("menu-lock"); };
+    const away = (e: PointerEvent) => { if (!(e.target as Element).closest(".top")) setOpen(false); };
+    window.addEventListener("pointerdown", away);
+    return () => { window.removeEventListener("keydown", key); window.removeEventListener("pointerdown", away); };
   }, [open]);
 
   return (

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProject, projects } from "@/data/projects";
-import { THEME } from "@/data/theme";
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -20,10 +19,9 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const p = getProject(slug);
   if (!p) notFound();
   const next = projects[(projects.findIndex((x) => x.slug === slug) + 1) % projects.length];
-  const color = (s: string) => ({ "--pc": THEME[s].bg, "--pi": THEME[s].ink }) as React.CSSProperties;
 
   return (
-    <div style={color(slug)}>
+    <>
       <section className={`case${p.name.length > 9 ? " long" : ""}`}>
         <div className="wrap">
           <h1>{p.name}</h1>
@@ -57,7 +55,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       </section>
 
       <section id="notes" className="wrap case-b" style={{ scrollMarginTop: 20 }}>
-        <h2 className="mid">The working, in full</h2>
+        <h2 className="mid">Notes</h2>
         <ul className="docs">
           {p.notes.map((n) => (
             <li key={n.kind}>
@@ -74,9 +72,9 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         {p.code && <p style={{ marginTop: 40 }}>Want to run it yourself? The <a href={p.code} target="_blank" rel="noreferrer">README on GitHub</a> has the setup steps.</p>}
       </section>
 
-      <Link href={`/work/${next.slug}`} className="next" style={color(next.slug)}>
+      <Link href={`/work/${next.slug}`} className="next">
         <div className="wrap">Next product<span>{next.name}</span></div>
       </Link>
-    </div>
+    </>
   );
 }

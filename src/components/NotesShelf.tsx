@@ -1,11 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { THEME } from "@/data/theme";
 
 export type Sheet = { slug: string; project: string; kind: string; title: string; file: string; pages: number };
 
-/** Every page-one of every notes PDF, filed like sheets in a drawer. */
+/** Page one of every notes PDF, filed like sheets in a drawer. */
 export default function NotesShelf({ sheets }: { sheets: Sheet[] }) {
   const [i, setI] = useState(12);
   const s = sheets[i];
@@ -19,7 +18,6 @@ export default function NotesShelf({ sheets }: { sheets: Sheet[] }) {
             target="_blank"
             rel="noreferrer"
             className={`sheet-doc${k === i ? " on" : ""}`}
-            style={{ "--tab": THEME[n.slug].bg } as React.CSSProperties}
             onPointerEnter={() => setI(k)}
             onFocus={() => setI(k)}
             aria-label={`${n.project} ${n.kind.toLowerCase()}, ${n.pages} pages, PDF`}
