@@ -82,6 +82,26 @@ const JSON_LD = {
   ],
 };
 
+/*
+ * Skips the intro on any key, click, tap or scroll. It runs in the head so it works from
+ * the first frame, before React has loaded. Browser shortcuts (Ctrl, Alt, Cmd) are left alone.
+ */
+const INTRO_SKIP = `(function(){
+var r=document.documentElement,c=r.classList,ev=['keydown','pointerdown','wheel','touchmove'];
+if(c.contains('intro-seen'))return;
+function off(){ev.forEach(function(n){removeEventListener(n,go,true)})}
+function go(e){
+if(c.contains('intro-done'))return off();
+if(e.type==='keydown'){
+if(e.ctrlKey||e.metaKey||e.altKey||e.key==='Shift')return;
+if(e.key!=='Tab')e.preventDefault();
+}
+off();c.add('intro-skip','intro-done');c.remove('intro-lock');
+dispatchEvent(new Event('introskip'));
+}
+ev.forEach(function(n){addEventListener(n,go,{capture:true,passive:n!=='keydown'})});
+})();`;
+
 export const viewport: Viewport = { themeColor: "#0c0e10" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -91,7 +111,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro-seen')}catch(e){}",
+              "try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro-seen')}catch(e){}" +
+              INTRO_SKIP,
           }}
         />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD).replace(/</g, "\\u003c") }} />

@@ -4,14 +4,16 @@ import { useEffect, useRef, useState } from "react";
 import { LOGO_H, LOGO_W, STROKES } from "@/lib/logo";
 
 /*
- * Intro, on every full page load (about 5 seconds, any key or tap skips it).
+ * Intro, on every full page load (about 5 seconds, any key, click, tap or scroll skips it).
  * The MARS logo draws itself stroke by stroke. On the home page it then flies to its
  * place in the hero and becomes the live mercury; elsewhere the screen lifts away.
+ * Skipping is caught by the script in layout.tsx and cuts straight to the page.
  * With reduced motion the layout script adds `intro-seen` and there is no intro.
  */
 
 const EXIT = 3900;
 const LEAVE = 1100;
+const SKIP = 260;
 
 export default function Loader() {
   const [state, setState] = useState<"on" | "out" | "gone">("on");
@@ -20,16 +22,14 @@ export default function Loader() {
 
   useEffect(() => {
     const root = document.documentElement;
-    if (root.classList.contains("intro-seen")) {
+    if (root.classList.contains("intro-seen") || root.classList.contains("intro-skip")) {
       const t = setTimeout(() => setState("gone"), 0);
       return () => clearTimeout(t);
     }
     root.classList.add("intro-lock");
     let goneT: ReturnType<typeof setTimeout>;
     const leave = () => {
-      clearTimeout(outT);
-      window.removeEventListener("keydown", leave);
-      window.removeEventListener("pointerdown", leave);
+      window.removeEventListener("introskip", skip);
       const home = document.querySelector(".hs-logo")?.getBoundingClientRect();
       const m = mark.current?.getBoundingClientRect();
       if (home && m && window.scrollY < 40) {
@@ -41,13 +41,15 @@ export default function Loader() {
       goneT = setTimeout(() => setState("gone"), LEAVE);
     };
     const outT = setTimeout(leave, EXIT);
-    window.addEventListener("keydown", leave);
-    window.addEventListener("pointerdown", leave);
+    const skip = () => {
+      clearTimeout(outT);
+      goneT = setTimeout(() => setState("gone"), SKIP);
+    };
+    window.addEventListener("introskip", skip, { once: true });
     return () => {
       clearTimeout(outT);
       clearTimeout(goneT);
-      window.removeEventListener("keydown", leave);
-      window.removeEventListener("pointerdown", leave);
+      window.removeEventListener("introskip", skip);
       root.classList.remove("intro-lock");
     };
   }, []);

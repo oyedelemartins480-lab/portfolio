@@ -334,6 +334,7 @@ textarea.field { resize: vertical; min-height: 170px; }
 .loader.lift { transform: translateY(-101%); transition: transform .9s cubic-bezier(.7,0,.15,1); }
 .loader.land .ld-skip, .loader.lift .ld-skip { opacity: 0; }
 html.intro-seen .loader { display: none; }
+html.intro-skip .loader { opacity: 0; visibility: hidden; transition: opacity .2s ease-out, visibility 0s .2s; }
 html.intro-lock, html.intro-lock body { overflow: hidden; }
 
 .skip { position: absolute; left: 12px; top: -80px; z-index: 400; background: var(--ink); color: #fff; padding: 14px 18px; border-radius: 12px; text-decoration: none; }
