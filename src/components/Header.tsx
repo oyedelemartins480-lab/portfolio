@@ -40,8 +40,7 @@ export default function Header() {
     <header className={`top${scrolled ? " solid" : ""}${open ? " open" : ""}`} style={{ "--top": top } as React.CSSProperties}>
       <div className="bar">
         <Link href="/" className="brand" onClick={() => setOpen(false)}>
-          <img src="/img/avatar.webp" alt="" width={40} height={40} />
-          <span>Martins Oyedele</span>
+          Martins Oyedele
         </Link>
         <nav className="nav" aria-label="Main">
           {NAV.map((n) => (

@@ -11,7 +11,7 @@ export const cv = {
     github: "github.com/oyedelemartins480-lab",
   },
   summary:
-    "Backend engineer and Sophomore-year Computer Science student at the University of Lagos. I design and ship backend-first products in Python, TypeScript and Postgres: seven built since November 2026, including an attendance system in active use by the ULSU Parliament. Every project ships with written algorithm, implementation and navigation notes. Open to software engineering internships from June 2027.",
+    "Backend engineer and Sophomore-year Computer Science student at the University of Lagos. I design and ship backend-first products in Python, TypeScript and Postgres, including an attendance system in active use by the ULSU Parliament. The projects below come with written algorithm, implementation and navigation notes. Open to software engineering internships from June 2027.",
   education: [{ title: "University of Lagos", sub: "B.Sc. Computer Science", meta: "2025 – 2029 (expected)" }] as CvEntry[],
   projects: [
     {

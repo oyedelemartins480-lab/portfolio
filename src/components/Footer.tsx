@@ -27,6 +27,7 @@ export default function Footer() {
             <h2 id="f-work">Projects</h2>
             <ul>
               {projects.map((p) => <li key={p.slug}><Link href={`/work/${p.slug}`}>{p.name}</Link></li>)}
+              <li><a href={`${LINKS.github}?tab=repositories`}>More on GitHub</a></li>
             </ul>
           </nav>
           <nav aria-labelledby="f-out">

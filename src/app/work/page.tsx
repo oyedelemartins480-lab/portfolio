@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { projects } from "@/data/projects";
+import { LINKS } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Work",
-  description: "Every project Martins Oyedele has shipped, each with downloadable algorithm, implementation and navigation notes.",
+  description: "Projects by Martins Oyedele, each with downloadable algorithm, implementation and navigation notes.",
   alternates: { canonical: "/work" },
 };
 
@@ -13,7 +14,7 @@ export default function WorkPage() {
     <>
       <section className="wrap page" style={{ paddingBottom: 56 }}>
         <h1 className="big">Work</h1>
-        <p className="page-lead">Seven products, newest first. Each one has its own page, with the notes on how it works, how it&apos;s built and how to use it.</p>
+        <p className="page-lead">A selection of what I&apos;ve built, newest first. Each one has its own page, with notes on how it works, how it&apos;s built and how to use it. The rest is on <a href={LINKS.github}>GitHub</a>.</p>
       </section>
       <div className="panels">
         {projects.map((p, i) => (

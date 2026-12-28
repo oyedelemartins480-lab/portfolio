@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     url: SITE_URL,
     siteName: "MARS · Martins Oyedele",
     title: "Martins Oyedele (MARS) · Backend engineer in Lagos",
-    description: "Backend engineer building fintech, security and civic tools in Lagos. Seven shipped projects, notes and writing. Open to internships.",
+    description: "Backend engineer building fintech, security and civic tools in Lagos. Projects, notes and writing. Open to internships.",
     images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Martins Oyedele, MARS" }],
     locale: "en_NG",
     firstName: "Martins",

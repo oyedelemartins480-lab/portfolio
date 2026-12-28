@@ -33,7 +33,7 @@ export default function Home() {
           <div>
             <h2 className="big">About</h2>
             <p className="about-p">
-              I&apos;m a second-year Computer Science student at the University of Lagos. Since November 2026 I&apos;ve built seven products, and ULSU Parliament uses one of them to take attendance at its sittings.
+              I&apos;m a second-year Computer Science student at the University of Lagos. I design, build and ship my own products, and ULSU Parliament uses one of them to take attendance at its sittings.
             </p>
           </div>
           <dl className="facts">
@@ -52,7 +52,7 @@ export default function Home() {
       <section className="sheet under notes">
         <div className="wrap notes-head">
           <h2 className="big">Project notes</h2>
-          <p>Every project comes with notes on how the logic works, how it&apos;s built and how to use it: {pages} pages in all, free to read.</p>
+          <p>The projects here come with notes on how the logic works, how it&apos;s built and how to use it: {pages} pages in all, free to read.</p>
         </div>
         <NotesShelf sheets={sheets} />
       </section>
