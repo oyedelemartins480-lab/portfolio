@@ -11,7 +11,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const p = getProject(slug);
   if (!p) return {};
-  return { title: { absolute: `${p.name}, a project by Martins Oyedele` }, description: p.summary, alternates: { canonical: `/work/${p.slug}` }, openGraph: { url: `/work/${p.slug}`, title: `${p.name} · Martins Oyedele`, description: p.summary, images: [p.shot ?? "/og.jpg"] } };
+  return { title: { absolute: `${p.name}, a project by Martins Oyedele` }, description: p.summary, alternates: { canonical: `/work/${p.slug}` }, openGraph: { url: `/work/${p.slug}`, title: `${p.name} · Martins Oyedele`, description: p.summary, images: [p.shot ?? "/share.jpg"] } };
 }
 
 export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {

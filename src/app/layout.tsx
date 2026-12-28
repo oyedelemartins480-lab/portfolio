@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     siteName: "MARS · Martins Oyedele",
     title: "Martins Oyedele (MARS) · Backend engineer in Lagos",
     description: "Backend engineer building fintech, security and civic tools in Lagos. Projects, notes and writing. Open to internships.",
-    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Martins Oyedele, MARS" }],
+    images: [{ url: "/share.jpg", width: 1200, height: 630, alt: "Martins Oyedele, backend engineer in Lagos, beside the MARS logo in chrome" }],
     locale: "en_NG",
     firstName: "Martins",
     lastName: "Oyedele",
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     creator: "@martinsoyedele_",
     title: "Martins Oyedele (MARS) · Backend engineer in Lagos",
     description: "Backend engineer building fintech, security and civic tools in Lagos. Open to internships.",
-    images: ["/og.jpg"],
+    images: ["/share.jpg"],
   },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
 };

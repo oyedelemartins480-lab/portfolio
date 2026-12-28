@@ -7,7 +7,7 @@ import { projects } from "@/data/projects";
 import { posts } from "@/data/posts";
 import { LINKS } from "@/data/site";
 
-const ring = projects.map(({ slug, name, lead, status, tag, shot, live }) => ({ slug, name, lead, status, tag, shot: shot ?? "/og.jpg", live }));
+const ring = projects.map(({ slug, name, lead, status, tag, shot, live }) => ({ slug, name, lead, status, tag, shot: shot ?? "/share.jpg", live }));
 const sheets = projects.flatMap((p) => p.notes.map((n) => ({ slug: p.slug, project: p.name, kind: n.kind, title: n.title, file: n.file, pages: n.pages })));
 const pages = sheets.reduce((n, s) => n + s.pages, 0);
 
