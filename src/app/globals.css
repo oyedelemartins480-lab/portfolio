@@ -102,13 +102,13 @@ button { font: inherit; color: inherit; }
 .hero-side { flex: 1 1 0; max-width: 350px; display: grid; gap: 24px; font-size: 18px; line-height: 1.5; color: #dfe3e7; }
 @media (max-width: 1180px) and (min-width: 761px) and (orientation: landscape) { .hero-side .btn { width: 100%; } }
 @media (max-width: 760px), (max-width: 1100px) and (orientation: portrait) {
-  .hero { --ps: min(116vw, 60svh); --pt: 58px; height: auto; max-height: none; min-height: 100svh; display: flex; flex-direction: column; background: radial-gradient(90% 40% at 50% 30%, #5b6067, var(--night)); }
+  .hero { --ps: min(112vw, 53svh); --pt: 58px; height: auto; max-height: none; min-height: 100svh; display: flex; flex-direction: column; background: radial-gradient(90% 40% at 50% 30%, #5b6067, var(--night)); }
   .hs-photo { bottom: auto; top: var(--pt); }
   .hs-logo { bottom: auto; top: calc(var(--pt) + var(--ps) * .775); width: calc(100% - 2 * var(--pad)); margin-left: calc((100% - 2 * var(--pad)) / -2); }
-  .hero-copy { position: relative; inset: auto; flex-direction: column; justify-content: flex-start; gap: 16px; padding: calc(var(--pt) + var(--ps) * .775 + (100vw - 2 * var(--pad)) * .29 + 30px) var(--pad) 60px; }
+  .hero-copy { position: relative; inset: auto; flex-direction: column; justify-content: flex-start; gap: 16px; padding: calc(var(--pt) + var(--ps) * .775 + (100vw - 2 * var(--pad)) * .29 + 22px) var(--pad) 60px; }
   .hero h1, .hero-side { flex: none; max-width: none; }
-  .hero h1 { font-size: clamp(32px, 9.4vw, 64px); max-width: 10em; text-wrap: balance; }
-  .hero-side { font-size: 17px; }
+  .hero h1 { font-size: clamp(27px, 8vw, 60px); font-weight: 400; max-width: none; text-wrap: balance; }
+  .hero-side { font-size: 16.5px; line-height: 1.45; gap: 18px; }
   .hero-side .row { flex-wrap: nowrap; }
   .hero-side .btn { flex: 1; padding: 0 14px; }
 }

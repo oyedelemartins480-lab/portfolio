@@ -80,6 +80,7 @@ uniform vec2 uRes; uniform float uDpr,uTime,uPhotoOn;
 uniform vec3 uLogo;   // x, y, css px per logo unit
 uniform float uTube;  // tube radius, css px
 uniform vec3 uPhoto;  // x, y, size
+uniform vec4 uMoon[2]; // upright screens: two orbits behind the head. radii x, y (0 = off), bead angle, bead radius
 uniform vec2 uLight;
 uniform vec3 uDrops[${DROPS}];
 uniform vec4 uRip[${RIPS}]; // x, y, radius, strength
@@ -130,6 +131,26 @@ vec3 studio(vec3 r){
   return v*mix(vec3(.88,.96,1.12),vec3(1.,1.,1.),smoothstep(.05,.7,v));
 }
 
+// one thin chrome orbit and its bead, drawn behind the portrait
+void orbit(vec4 m, vec2 p, inout vec3 col){
+  if(m.x<1.) return;
+  vec2 d=p-(uPhoto.xy+uPhoto.z*vec2(.502,.42));
+  const float C=.927,S=.375; // tilt, 22 degrees
+  vec2 q=vec2(d.x*C-d.y*S,d.x*S+d.y*C);
+  float k=length(q/m.xy), e=abs(k-1.)*k/max(length(q/(m.xy*m.xy)),1e-5);
+  float a=atan(q.y/m.y,q.x/m.x);
+  float lead=mod(m.z-a,6.2832);                 // how far the bead has moved on from here
+  float glow=.2+.62*exp(-lead*1.15)+.16*pow(.5+.5*cos(a*2.-1.1+uLight.x),3.);
+  col+=vec3(.86,.93,1.)*glow*smoothstep(1.25,.35,e);
+  vec2 b=vec2(cos(m.z)*m.x,sin(m.z)*m.y), v=(q-b)/m.w; float l=length(v);
+  col*=1.-.4*exp(-max(l-1.,0.)*1.6);
+  if(l<1.1){
+    vec2 w=vec2(v.x*C+v.y*S,-v.x*S+v.y*C);
+    vec3 N=vec3(w.x,-w.y,sqrt(max(0.,1.-l*l)));
+    col=mix(col,studio(reflect(vec3(0.,0.,-1.),N)),smoothstep(1.+.6/m.w,1.-.6/m.w,l));
+  }
+}
+
 vec4 pic(vec2 p){
   vec2 uv=(p-uPhoto.xy)/uPhoto.z;
   if(uv.x<0.||uv.x>1.||uv.y<0.||uv.y>1.) return vec4(0.);
@@ -147,12 +168,14 @@ void main(){
   vec3 bg=mix(vec3(.40,.425,.455),vec3(.036,.04,.046),smoothstep(0.,1.12,g));
   bg=mix(bg,vec3(.036,.04,.046),smoothstep(.62,1.,p.y/S.y));
 
+  orbit(uMoon[0],p,bg); orbit(uMoon[1],p,bg);
+
   vec2 n; float f=liquid(p,n);
   float px=1./uDpr;
   float cov=smoothstep(px,-px,f);
   vec4 ph=pic(p); ph.a*=uPhotoOn;
   vec2 uv=(p-uPhoto.xy)/uPhoto.z;
-  float body=smoothstep(.98,1.1,length((uv-vec2(.502,.40))/vec2(.245,.375)));
+  float body=smoothstep(.98,1.1,length((uv-vec2(.502,.40))/vec2(.245,.375)))*smoothstep(.6,.68,uv.y);
 
   // soft shade the metal throws on the backdrop and the shirt
   float sh=exp(-max(f,0.)/(uTube*1.7));
@@ -265,6 +288,7 @@ export async function mercury(
   const t0 = last;
   const buf = new Float32Array(DROPS * 3);
   const rbuf = new Float32Array(RIPS * 4);
+  const moons = new Float32Array(8);
 
   const frame = (now: number) => {
     raf = 0;
@@ -303,6 +327,10 @@ export async function mercury(
     gl.uniform2f(u("uLight"), light.x, light.y);
     gl.uniform3fv(u("uDrops[0]"), buf);
     gl.uniform4fv(u("uRip[0]"), rbuf);
+    // Mars has two moons; on phones and upright tablets they circle behind the portrait
+    const m = H > W ? photoEl.offsetWidth : 0;
+    moons.set([m * 0.47, m * 0.25, t * 0.42 - 2.2, m * 0.022, m * 0.64, m * 0.31, t * 0.25 + 3, m * 0.034]);
+    gl.uniform4fv(u("uMoon[0]"), moons);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     if (first) { first = false; onReady(); }
     run();
