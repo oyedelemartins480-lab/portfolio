@@ -33,7 +33,7 @@ export default function Home() {
           <div>
             <h2 className="big">About</h2>
             <p className="about-p">
-              I&apos;m a second-year Computer Science student at the University of Lagos. I design, build and ship my own products, and ULSU Parliament uses one of them to take attendance at its sittings.
+              I&apos;m a Computer Science student at the University of Lagos. I design, build and ship my own products, and ULSU Parliament uses one of them to take attendance at its sittings.
             </p>
           </div>
           <dl className="facts">
